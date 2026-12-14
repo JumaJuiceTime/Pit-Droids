@@ -1,0 +1,33 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/pit/PitSlot.gd" id="1_pitslot"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_slot"]
+size = Vector3(1.4, 1.4, 1.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_status"]
+size = Vector3(1.2, 0.1, 1.2)
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_slot"]
+properties/0/path = NodePath(".:is_installed")
+properties/0/spawn = true
+properties/0/replication_mode = 2
+
+[node name="PitSlot" type="Area3D"]
+collision_layer = 0
+collision_mask = 3
+monitorable = false
+script = ExtResource("1_pitslot")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+shape = SubResource("BoxShape3D_slot")
+
+[node name="SlotAnchor" type="Marker3D" parent="."]
+
+[node name="StatusMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45, 0)
+mesh = SubResource("BoxMesh_status")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_slot")

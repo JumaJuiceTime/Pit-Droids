@@ -1,0 +1,56 @@
+[gd_scene format=3 uid="uid://be7k5ypbb0km0"]
+
+[ext_resource type="Script" uid="uid://b1lsyg848bekn" path="res://scenes/main/Main.gd" id="1_q24mn"]
+[ext_resource type="PackedScene" uid="uid://d3p5otkdmvp6n" path="res://scenes/player/DroidPlayer.tscn" id="2_gyg6b"]
+[ext_resource type="PackedScene" uid="uid://dcx2iyb8u42j7" path="res://scenes/props/grabbable_prop.tscn" id="3_dc040"]
+[ext_resource type="PackedScene" path="res://scenes/pit/PitSlot.tscn" id="4_gyg6b"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_agdxr"]
+size = Vector3(20, 1, 20)
+
+[sub_resource type="BoxMesh" id="BoxMesh_ymxce"]
+size = Vector3(20, 1, 20)
+
+[sub_resource type="Environment" id="Environment_sjxhf"]
+ambient_light_source = 2
+ambient_light_color = Color(0.55881697, 0.69985133, 0.93333334, 1)
+
+[node name="Main" type="Node3D" unique_id=2119754022]
+script = ExtResource("1_q24mn")
+player_scene = ExtResource("2_gyg6b")
+
+[node name="Floor" type="StaticBody3D" parent="." unique_id=614887469]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=403708665]
+shape = SubResource("BoxShape3D_agdxr")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=847950691]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+mesh = SubResource("BoxMesh_ymxce")
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2132102732]
+transform = Transform3D(0.81915206, -0.32898995, 0.46984634, 0, 0.81915206, 0.57357645, -0.57357645, -0.46984634, 0.6710101, 0, 0, 0)
+shadow_enabled = true
+
+[node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1370605094]
+environment = SubResource("Environment_sjxhf")
+
+[node name="Players" type="Node3D" parent="." unique_id=501179495]
+
+[node name="MultiplayerSpawner" type="MultiplayerSpawner" parent="." unique_id=1437290502]
+_spawnable_scenes = PackedStringArray("uid://d3p5otkdmvp6n")
+spawn_path = NodePath("../Players")
+
+[node name="Props" type="Node3D" parent="." unique_id=729632365]
+
+[node name="GrabbableProp" parent="Props" unique_id=255683888 instance=ExtResource("3_dc040")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 1, -2)
+
+[node name="GrabbableProp2" parent="Props" unique_id=876274450 instance=ExtResource("3_dc040")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 1, 2)
+
+[node name="GrabbableProp3" parent="Props" unique_id=1835502033 instance=ExtResource("3_dc040")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1, -2)
+is_heavy = true
+
+[node name="PitSlot" parent="." unique_id=1035400820 instance=ExtResource("4_gyg6b")]

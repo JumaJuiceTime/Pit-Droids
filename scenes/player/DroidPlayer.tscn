@@ -1,0 +1,53 @@
+[gd_scene format=3 uid="uid://d3p5otkdmvp6n"]
+
+[ext_resource type="Script" uid="uid://btiowxiyoycee" path="res://scenes/player/DroidPlayer.gd" id="1_agdxr"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_sf8au"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_j1dm6"]
+radius = 0.4
+height = 1.8
+
+[sub_resource type="SphereMesh" id="SphereMesh_ymxce"]
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_ymxce"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath("Head:rotation")
+properties/2/spawn = true
+properties/2/replication_mode = 1
+
+[node name="DroidPlayer" type="CharacterBody3D" unique_id=911412145]
+script = ExtResource("1_agdxr")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=429690761]
+shape = SubResource("CapsuleShape3D_sf8au")
+
+[node name="VisualMesh" type="MeshInstance3D" parent="." unique_id=128613301]
+layers = 2
+mesh = SubResource("CapsuleMesh_j1dm6")
+
+[node name="Head" type="Node3D" parent="." unique_id=674033447]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+
+[node name="Camera3D" type="Camera3D" parent="Head" unique_id=38849780]
+
+[node name="InteractRay" type="RayCast3D" parent="Head/Camera3D" unique_id=262642014]
+target_position = Vector3(0, 0, -3)
+
+[node name="HoldPoint" type="Marker3D" parent="Head/Camera3D" unique_id=14249900]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.35, -0.25, -0.9)
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="Head" unique_id=2050679688]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7, 0)
+layers = 2
+mesh = SubResource("SphereMesh_ymxce")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="." unique_id=391341980]
+replication_config = SubResource("SceneReplicationConfig_ymxce")
