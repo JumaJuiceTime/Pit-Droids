@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/props/ToolProp.gd" id="1_toolprop"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_tool"]
+size = Vector3(0.25, 0.25, 0.75)
+
+[sub_resource type="BoxMesh" id="BoxMesh_tool"]
+size = Vector3(0.25, 0.25, 0.75)
+
+[sub_resource type="SphereMesh" id="SphereMesh_tip"]
+radius = 0.1
+height = 0.2
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_tip"]
+albedo_color = Color(0.3, 0.9, 1, 1)
+emission_enabled = true
+emission = Color(0.3, 0.9, 1, 1)
+emission_energy_multiplier = 2.5
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_tool"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath(".:is_using_tool")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+
+[node name="ToolProp" type="RigidBody3D"]
+script = ExtResource("1_toolprop")
+prop_name = "Pneumatic Wrench"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+shape = SubResource("BoxShape3D_tool")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_tool")
+
+[node name="ActiveTip" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -0.42)
+visible = false
+mesh = SubResource("SphereMesh_tip")
+material_override = SubResource("StandardMaterial3D_tip")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_tool")

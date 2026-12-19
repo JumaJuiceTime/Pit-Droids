@@ -1,0 +1,70 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/props/WashStation.gd" id="1_wash"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wash_zone"]
+size = Vector3(1.6, 1.6, 1.4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_stand"]
+size = Vector3(1.4, 0.9, 1.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_stand"]
+size = Vector3(1.4, 0.9, 1.0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_stand"]
+albedo_color = Color(0.24, 0.28, 0.34, 1)
+metallic = 0.65
+roughness = 0.4
+
+[sub_resource type="BoxMesh" id="BoxMesh_solvent"]
+size = Vector3(1.2, 0.14, 0.8)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_solvent"]
+albedo_color = Color(0.15, 0.72, 0.88, 0.88)
+metallic = 0.15
+roughness = 0.12
+transparency = 1
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_basin_trigger"]
+size = Vector3(1.3, 0.7, 0.9)
+
+[node name="WashStation" type="Area3D"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_wash")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("BoxShape3D_wash_zone")
+
+[node name="StandBody" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StandBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+shape = SubResource("BoxShape3D_stand")
+
+[node name="BasinMesh" type="MeshInstance3D" parent="StandBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.45, 0)
+mesh = SubResource("BoxMesh_stand")
+material_override = SubResource("StandardMaterial3D_stand")
+
+[node name="SolventMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.92, 0)
+mesh = SubResource("BoxMesh_solvent")
+material_override = SubResource("StandardMaterial3D_solvent")
+
+[node name="BasinTrigger" type="Area3D" parent="."]
+collision_layer = 0
+collision_mask = 1
+monitorable = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="BasinTrigger"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.15, 0)
+shape = SubResource("BoxShape3D_basin_trigger")
+
+[node name="StationLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.8, 0)
+billboard = 1
+text = "SOLVENT WASH BASIN
+[LMB w/ Rag or Drop + E]"
+font_size = 34

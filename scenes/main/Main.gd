@@ -37,7 +37,7 @@ func _spawn_player(peer_id: int) -> void:
 
 	var player := player_scene.instantiate() as DroidPlayer
 	player.name = str(peer_id)
-	player.position = Vector3((peer_id % 4) * 2.0 - 3.0, 1.0, 0.0)
+	player.position = Vector3((peer_id % 4) * 2.0 - 3.0, 1.0, 5.5)
 	players_container.add_child(player)
 
 

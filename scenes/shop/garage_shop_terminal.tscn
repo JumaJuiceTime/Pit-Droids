@@ -1,0 +1,145 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/shop/GarageShopTerminal.gd" id="1_shop"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kiosk_zone"]
+size = Vector3(1.8, 2.2, 1.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kiosk_body"]
+size = Vector3(1.4, 1.8, 0.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_kiosk_body"]
+size = Vector3(1.4, 1.8, 0.7)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_kiosk_body"]
+albedo_color = Color(0.18, 0.21, 0.26, 1)
+metallic = 0.7
+roughness = 0.35
+
+[sub_resource type="BoxMesh" id="BoxMesh_screen"]
+size = Vector3(1.1, 0.75, 0.08)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_screen"]
+albedo_color = Color(0.1, 0.55, 0.8, 1)
+emission_enabled = true
+emission = Color(0.15, 0.65, 0.95, 1)
+emission_energy_multiplier = 1.4
+
+[node name="GarageShopTerminal" type="Area3D"]
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("1_shop")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0)
+shape = SubResource("BoxShape3D_kiosk_zone")
+
+[node name="StandBody" type="StaticBody3D" parent="."]
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="StandBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("BoxShape3D_kiosk_body")
+
+[node name="KioskMesh" type="MeshInstance3D" parent="StandBody"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("BoxMesh_kiosk_body")
+material_override = SubResource("StandardMaterial3D_kiosk_body")
+
+[node name="ScreenMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.35, 0.36)
+mesh = SubResource("BoxMesh_screen")
+material_override = SubResource("StandardMaterial3D_screen")
+
+[node name="TerminalLabel" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.25, 0.2)
+billboard = 1
+modulate = Color(0.4, 0.9, 1, 1)
+text = "GARAGE SHOP TERMINAL
+[E] Open Store"
+font_size = 38
+
+[node name="ShopCanvas" type="CanvasLayer" parent="."]
+layer = 20
+visible = false
+
+[node name="CenterContainer" type="CenterContainer" parent="ShopCanvas"]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="PanelContainer" type="PanelContainer" parent="ShopCanvas/CenterContainer"]
+custom_minimum_size = Vector2(780, 480)
+layout_mode = 2
+
+[node name="MarginContainer" type="MarginContainer" parent="ShopCanvas/CenterContainer/PanelContainer"]
+layout_mode = 2
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="ShopCanvas/CenterContainer/PanelContainer/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 14
+
+[node name="HeaderBar" type="HBoxContainer" parent="ShopCanvas/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="ShopCanvas/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HeaderBar"]
+size_flags_horizontal = 3
+layout_mode = 2
+text = "PIT CREW GARAGE SHOP"
+
+[node name="ScrapLabel" type="Label" parent="ShopCanvas/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HeaderBar"]
+layout_mode = 2
+modulate = Color(1, 0.85, 0.25, 1)
+text = "SCRAP: 120 CR"
+
+[node name="CloseButton" type="Button" parent="ShopCanvas/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/HeaderBar"]
+layout_mode = 2
+text = "Close [Esc]"
+
+[node name="Columns" type="HBoxContainer" parent="ShopCanvas/CenterContainer/PanelContainer/MarginContainer/VBoxContainer"]
+size_flags_vertical = 3
+layout_mode = 2
+theme_override_constants/separation = 24
+
+[node name="UpgradesPanel" type="VBoxContainer" parent="ShopCanvas/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Columns"]
+size_flags_horizontal = 3
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="UpgradesHeader" type="Label" parent="ShopCanvas/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Columns/UpgradesPanel"]
+layout_mode = 2
+modulate = Color(0.45, 0.9, 1, 1)
+text = "TEAM PIT UPGRADES"
+
+[node name="UpgradesList" type="VBoxContainer" parent="ShopCanvas/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Columns/UpgradesPanel"]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="CosmeticsPanel" type="VBoxContainer" parent="ShopCanvas/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Columns"]
+size_flags_horizontal = 3
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="CosmeticsHeader" type="Label" parent="ShopCanvas/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Columns/CosmeticsPanel"]
+layout_mode = 2
+modulate = Color(0.95, 0.72, 0.3, 1)
+text = "DROID COSMETICS"
+
+[node name="PaintHeader" type="Label" parent="ShopCanvas/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Columns/CosmeticsPanel"]
+layout_mode = 2
+text = "Chassis Paint"
+
+[node name="PaintFlow" type="HFlowContainer" parent="ShopCanvas/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Columns/CosmeticsPanel"]
+layout_mode = 2
+
+[node name="VisorHeader" type="Label" parent="ShopCanvas/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Columns/CosmeticsPanel"]
+layout_mode = 2
+text = "Visor Glow"
+
+[node name="VisorFlow" type="HFlowContainer" parent="ShopCanvas/CenterContainer/PanelContainer/MarginContainer/VBoxContainer/Columns/CosmeticsPanel"]
+layout_mode = 2

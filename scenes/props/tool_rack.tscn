@@ -1,0 +1,49 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/props/ToolRack.gd" id="1_rack"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_rack"]
+size = Vector3(1.2, 1.8, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_rack"]
+size = Vector3(1.2, 1.8, 0.5)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_rack"]
+albedo_color = Color(0.18, 0.2, 0.25, 1)
+metallic = 0.5
+roughness = 0.5
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_shelf"]
+size = Vector3(1.1, 0.1, 0.6)
+
+[sub_resource type="BoxMesh" id="BoxMesh_shelf"]
+size = Vector3(1.1, 0.1, 0.6)
+
+[node name="ToolRack" type="StaticBody3D"]
+script = ExtResource("1_rack")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("BoxShape3D_rack")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("BoxMesh_rack")
+material_override = SubResource("StandardMaterial3D_rack")
+
+[node name="ShelfCollision" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0.45)
+shape = SubResource("BoxShape3D_shelf")
+
+[node name="ShelfMesh" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.95, 0.45)
+mesh = SubResource("BoxMesh_shelf")
+material_override = SubResource("StandardMaterial3D_rack")
+
+[node name="SlotAnchor" type="Marker3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.2, 0.48)
+
+[node name="Label3D" type="Label3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.05, 0.26)
+text = "Tool Rack"
+font_size = 42

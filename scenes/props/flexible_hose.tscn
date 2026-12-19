@@ -1,0 +1,48 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scenes/props/FlexibleHoseProp.gd" id="1_hose"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_hose"]
+size = Vector3(0.3, 0.3, 0.8)
+
+[sub_resource type="CylinderMesh" id="CylinderMesh_nozzle"]
+top_radius = 0.12
+bottom_radius = 0.15
+height = 0.75
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_hose"]
+albedo_color = Color(0.95, 0.5, 0.1, 1)
+metallic = 0.5
+roughness = 0.4
+
+[sub_resource type="SceneReplicationConfig" id="SceneReplicationConfig_hose"]
+properties/0/path = NodePath(".:position")
+properties/0/spawn = true
+properties/0/replication_mode = 1
+properties/1/path = NodePath(".:rotation")
+properties/1/spawn = true
+properties/1/replication_mode = 1
+properties/2/path = NodePath(".:is_connected_to_pod")
+properties/2/spawn = true
+properties/2/replication_mode = 2
+properties/3/path = NodePath(".:connection_progress")
+properties/3/spawn = true
+properties/3/replication_mode = 2
+
+[node name="FlexibleHose" type="RigidBody3D"]
+script = ExtResource("1_hose")
+prop_name = "Fuel Refueling Hose"
+throw_force = 8.0
+is_installable_part = false
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0)
+shape = SubResource("BoxShape3D_hose")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, -4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0)
+mesh = SubResource("CylinderMesh_nozzle")
+material_override = SubResource("StandardMaterial3D_hose")
+
+[node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]
+replication_config = SubResource("SceneReplicationConfig_hose")

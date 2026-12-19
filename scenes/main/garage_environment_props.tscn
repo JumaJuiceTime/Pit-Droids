@@ -1,0 +1,131 @@
+[gd_scene format=3]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_catwalk_deck"]
+size = Vector3(5.5, 0.3, 14.0)
+
+[sub_resource type="BoxMesh" id="BoxMesh_catwalk_deck"]
+size = Vector3(5.5, 0.3, 14.0)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_metal"]
+albedo_color = Color(0.22, 0.25, 0.3, 1)
+metallic = 0.85
+roughness = 0.35
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_pillar"]
+size = Vector3(0.4, 6.0, 0.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_pillar"]
+size = Vector3(0.4, 6.0, 0.4)
+
+[sub_resource type="BoxMesh" id="BoxMesh_banner"]
+size = Vector3(4.5, 1.2, 0.15)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_neon"]
+albedo_color = Color(0.1, 0.75, 0.95, 1)
+emission_enabled = true
+emission = Color(0.15, 0.85, 1.0, 1)
+emission_energy_multiplier = 3.0
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_locker"]
+size = Vector3(1.4, 2.8, 0.7)
+
+[sub_resource type="BoxMesh" id="BoxMesh_locker"]
+size = Vector3(1.4, 2.8, 0.7)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_locker"]
+albedo_color = Color(0.3, 0.34, 0.4, 1)
+metallic = 0.6
+roughness = 0.5
+
+[node name="GarageEnvironmentProps" type="Node3D"]
+
+[node name="LeftCatwalk" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 3.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LeftCatwalk"]
+shape = SubResource("BoxShape3D_catwalk_deck")
+
+[node name="DeckMesh" type="MeshInstance3D" parent="LeftCatwalk"]
+mesh = SubResource("BoxShape3D_catwalk_deck")
+mesh = SubResource("BoxMesh_catwalk_deck")
+material_override = StandardMaterial3D_metal
+
+[node name="Pillar1" type="StaticBody3D" parent="LeftCatwalk"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, -1.75, -6.0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LeftCatwalk/Pillar1"]
+shape = SubResource("BoxShape3D_pillar")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LeftCatwalk/Pillar1"]
+mesh = SubResource("BoxMesh_pillar")
+material_override = StandardMaterial3D_metal
+
+[node name="Pillar2" type="StaticBody3D" parent="LeftCatwalk"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, -1.75, 6.0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="LeftCatwalk/Pillar2"]
+shape = SubResource("BoxShape3D_pillar")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="LeftCatwalk/Pillar2"]
+mesh = SubResource("BoxMesh_pillar")
+material_override = StandardMaterial3D_metal
+
+[node name="RightCatwalk" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 3.5, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RightCatwalk"]
+shape = SubResource("BoxShape3D_catwalk_deck")
+
+[node name="DeckMesh" type="MeshInstance3D" parent="RightCatwalk"]
+mesh = SubResource("BoxMesh_catwalk_deck")
+material_override = StandardMaterial3D_metal
+
+[node name="Pillar1" type="StaticBody3D" parent="RightCatwalk"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, -1.75, -6.0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RightCatwalk/Pillar1"]
+shape = SubResource("BoxShape3D_pillar")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RightCatwalk/Pillar1"]
+mesh = SubResource("BoxMesh_pillar")
+material_override = StandardMaterial3D_metal
+
+[node name="Pillar2" type="StaticBody3D" parent="RightCatwalk"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, -1.75, 6.0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="RightCatwalk/Pillar2"]
+shape = SubResource("BoxShape3D_pillar")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="RightCatwalk/Pillar2"]
+mesh = SubResource("BoxMesh_pillar")
+material_override = StandardMaterial3D_metal
+
+[node name="SponsorBannerNorth" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.8, -9.8)
+mesh = SubResource("BoxMesh_banner")
+material_override = StandardMaterial3D_neon
+
+[node name="BannerLabel" type="Label3D" parent="SponsorBannerNorth"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.1)
+text = "BOONTA SPEEDERS — OFFICIAL PIT BAY"
+font_size = 42
+
+[node name="ToolLocker1" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.2, 1.4, -5.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ToolLocker1"]
+shape = SubResource("BoxShape3D_locker")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ToolLocker1"]
+mesh = SubResource("BoxMesh_locker")
+material_override = StandardMaterial3D_locker
+
+[node name="ToolLocker2" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.2, 1.4, 5.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="ToolLocker2"]
+shape = SubResource("BoxShape3D_locker")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="ToolLocker2"]
+mesh = SubResource("BoxMesh_locker")
+material_override = StandardMaterial3D_locker

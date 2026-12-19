@@ -3,13 +3,50 @@
 [ext_resource type="Script" uid="uid://b1lsyg848bekn" path="res://scenes/main/Main.gd" id="1_q24mn"]
 [ext_resource type="PackedScene" uid="uid://d3p5otkdmvp6n" path="res://scenes/player/DroidPlayer.tscn" id="2_gyg6b"]
 [ext_resource type="PackedScene" uid="uid://dcx2iyb8u42j7" path="res://scenes/props/grabbable_prop.tscn" id="3_dc040"]
-[ext_resource type="PackedScene" path="res://scenes/pit/PitSlot.tscn" id="4_gyg6b"]
+[ext_resource type="PackedScene" path="res://scenes/pit/PitElevator.tscn" id="4_elevator"]
+[ext_resource type="PackedScene" path="res://scenes/props/tool_rack.tscn" id="5_rack"]
+[ext_resource type="PackedScene" path="res://scenes/props/tool_prop.tscn" id="6_tool"]
+[ext_resource type="PackedScene" path="res://scenes/pod/PodRacer.tscn" id="7_pod"]
+[ext_resource type="Script" path="res://scenes/pit/PitStopManager.gd" id="8_pitmgr"]
+[ext_resource type="PackedScene" path="res://scenes/hazards/oil_slick.tscn" id="9_slick"]
+[ext_resource type="PackedScene" path="res://scenes/props/wash_station.tscn" id="10_wash"]
+[ext_resource type="PackedScene" path="res://scenes/props/shop_rag.tscn" id="11_rag"]
+[ext_resource type="PackedScene" path="res://scenes/shop/garage_shop_terminal.tscn" id="12_shop"]
+[ext_resource type="PackedScene" path="res://scenes/props/flexible_hose.tscn" id="13_hose"]
+[ext_resource type="PackedScene" path="res://scenes/main/garage_environment_props.tscn" id="14_props"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_agdxr"]
 size = Vector3(20, 1, 20)
 
 [sub_resource type="BoxMesh" id="BoxMesh_ymxce"]
 size = Vector3(20, 1, 20)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_floor"]
+albedo_color = Color(0.28, 0.3, 0.34, 1)
+roughness = 0.85
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_ns"]
+size = Vector3(20, 6, 0.5)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall_ns"]
+size = Vector3(20, 6, 0.5)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_wall_ew"]
+size = Vector3(0.5, 6, 20)
+
+[sub_resource type="BoxMesh" id="BoxMesh_wall_ew"]
+size = Vector3(0.5, 6, 20)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_wall"]
+albedo_color = Color(0.2, 0.23, 0.28, 1)
+roughness = 0.7
+
+[sub_resource type="BoxMesh" id="BoxMesh_board"]
+size = Vector3(7.5, 2.0, 0.25)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_board"]
+albedo_color = Color(0.08, 0.09, 0.12, 1)
+roughness = 0.4
 
 [sub_resource type="Environment" id="Environment_sjxhf"]
 ambient_light_source = 2
@@ -22,11 +59,44 @@ player_scene = ExtResource("2_gyg6b")
 [node name="Floor" type="StaticBody3D" parent="." unique_id=614887469]
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Floor" unique_id=403708665]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 shape = SubResource("BoxShape3D_agdxr")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Floor" unique_id=847950691]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
 mesh = SubResource("BoxMesh_ymxce")
+material_override = SubResource("StandardMaterial3D_floor")
+
+[node name="GarageWalls" type="StaticBody3D" parent="."]
+
+[node name="GarageProps" parent="GarageWalls" instance=ExtResource("14_props")]
+
+[node name="NorthWallShape" type="CollisionShape3D" parent="GarageWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -10)
+shape = SubResource("BoxShape3D_wall_ns")
+
+[node name="NorthWallMesh" type="MeshInstance3D" parent="GarageWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3, -10)
+mesh = SubResource("BoxMesh_wall_ns")
+material_override = SubResource("StandardMaterial3D_wall")
+
+[node name="WestWallShape" type="CollisionShape3D" parent="GarageWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 3, 0)
+shape = SubResource("BoxShape3D_wall_ew")
+
+[node name="WestWallMesh" type="MeshInstance3D" parent="GarageWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10, 3, 0)
+mesh = SubResource("BoxMesh_wall_ew")
+material_override = SubResource("StandardMaterial3D_wall")
+
+[node name="EastWallShape" type="CollisionShape3D" parent="GarageWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 3, 0)
+shape = SubResource("BoxShape3D_wall_ew")
+
+[node name="EastWallMesh" type="MeshInstance3D" parent="GarageWalls"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 10, 3, 0)
+mesh = SubResource("BoxMesh_wall_ew")
+material_override = SubResource("StandardMaterial3D_wall")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=2132102732]
 transform = Transform3D(0.81915206, -0.32898995, 0.46984634, 0, 0.81915206, 0.57357645, -0.57357645, -0.46984634, 0.6710101, 0, 0, 0)
@@ -41,16 +111,112 @@ environment = SubResource("Environment_sjxhf")
 _spawnable_scenes = PackedStringArray("uid://d3p5otkdmvp6n")
 spawn_path = NodePath("../Players")
 
+[node name="PitElevator" parent="." instance=ExtResource("4_elevator")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4, 0)
+
+[node name="PodRacer" parent="PitElevator" instance=ExtResource("7_pod")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.2, 0)
+
+[node name="OverheadTimerBoard" type="Node3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.5, -7.5)
+
+[node name="BoardMesh" type="MeshInstance3D" parent="OverheadTimerBoard"]
+mesh = SubResource("BoxMesh_board")
+material_override = SubResource("StandardMaterial3D_board")
+
+[node name="TimerLabel" type="Label3D" parent="OverheadTimerBoard"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.3, 0.15)
+modulate = Color(0.95, 0.85, 0.25, 1)
+text = "LAP 1  |  00:30"
+font_size = 96
+
+[node name="StatusLabel" type="Label3D" parent="OverheadTimerBoard"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.45, 0.15)
+text = "INCOMING POD"
+font_size = 44
+
+[node name="PitStopManager" type="Node" parent="." node_paths=PackedStringArray("elevator", "pod_racer", "oil_slick", "timer_label", "status_label")]
+script = ExtResource("8_pitmgr")
+elevator = NodePath("../PitElevator")
+pod_racer = NodePath("../PitElevator/PodRacer")
+oil_slick = NodePath("../OilSlick")
+timer_label = NodePath("../OverheadTimerBoard/TimerLabel")
+status_label = NodePath("../OverheadTimerBoard/StatusLabel")
+
+[node name="OilSlick" parent="." instance=ExtResource("9_slick")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, 0, 4.2)
+is_active = false
+
+[node name="ToolRacks" type="Node3D" parent="."]
+
+[node name="WrenchRack" parent="ToolRacks" instance=ExtResource("5_rack")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -7, 0, -3)
+tool_scene = ExtResource("6_tool")
+tool_type = 0
+tool_name = "Pneumatic Wrench"
+tool_color = Color(0.95, 0.65, 0.1, 1)
+
+[node name="ExtinguisherRack" parent="ToolRacks" instance=ExtResource("5_rack")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -7, 0, 0)
+tool_scene = ExtResource("6_tool")
+tool_type = 1
+tool_name = "Fire Extinguisher"
+tool_color = Color(0.9, 0.2, 0.2, 1)
+
+[node name="WelderRack" parent="ToolRacks" instance=ExtResource("5_rack")]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -7, 0, 3)
+tool_scene = ExtResource("6_tool")
+tool_type = 2
+tool_name = "Plasma Welder"
+tool_color = Color(0.2, 0.8, 0.95, 1)
+
+[node name="BrushRack" parent="ToolRacks" instance=ExtResource("5_rack")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 7, 0, 0)
+tool_scene = ExtResource("6_tool")
+tool_type = 3
+tool_name = "Radiator Brush"
+tool_color = Color(0.7, 0.35, 0.9, 1)
+
+[node name="GarageShopTerminal" parent="." instance=ExtResource("12_shop")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, -8.5)
+
+[node name="WashStation" parent="." instance=ExtResource("10_wash")]
+transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 7.6, 0, -5.2)
+
 [node name="Props" type="Node3D" parent="." unique_id=729632365]
 
 [node name="GrabbableProp" parent="Props" unique_id=255683888 instance=ExtResource("3_dc040")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.5, 1, -2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0.5, -3)
+prop_name = "Energy Binder"
 
 [node name="GrabbableProp2" parent="Props" unique_id=876274450 instance=ExtResource("3_dc040")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.5, 1, 2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0.5, 3)
+prop_name = "Energy Binder"
 
 [node name="GrabbableProp3" parent="Props" unique_id=1835502033 instance=ExtResource("3_dc040")]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 1, -2)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7, 0.5, 3)
+prop_name = "Heavy Energy Core"
 is_heavy = true
 
-[node name="PitSlot" parent="." unique_id=1035400820 instance=ExtResource("4_gyg6b")]
+[node name="ShopRag1" parent="Props" instance=ExtResource("11_rag")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 6.2, 0.4, -5.2)
+
+[node name="ShopRag2" parent="Props" instance=ExtResource("11_rag")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 0.4, 5.0)
+
+[node name="FuelHose" parent="Props" instance=ExtResource("13_hose")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0, 0.4, -1.5)
+prop_name = "Fuel Refueling Hose"
+socket_node_path = NodePath("../../PitElevator/PodRacer/FaultZones/RefuelZone")
+
+[node name="CoolantHose" parent="Props" instance=ExtResource("13_hose")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0, 0.4, 1.5)
+prop_name = "Coolant Line Hose"
+hose_type = 1
+socket_node_path = NodePath("../../PitElevator/PodRacer/FaultZones/CouplingBoltsZone")
+
+[node name="PowerHose" parent="Props" instance=ExtResource("13_hose")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0, 0.4, 3.5)
+prop_name = "Pneumatic Air Hose"
+hose_type = 2
+socket_node_path = NodePath("../../PitElevator/PodRacer/FaultZones/AirLineZone")
