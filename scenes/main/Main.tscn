@@ -14,6 +14,8 @@
 [ext_resource type="PackedScene" path="res://scenes/shop/garage_shop_terminal.tscn" id="12_shop"]
 [ext_resource type="PackedScene" path="res://scenes/props/flexible_hose.tscn" id="13_hose"]
 [ext_resource type="PackedScene" path="res://scenes/main/garage_environment_props.tscn" id="14_props"]
+[ext_resource type="PackedScene" path="res://scenes/props/hose_dispensers.tscn" id="15_dispensers"]
+[ext_resource type="PackedScene" path="res://scenes/props/welding_cart.tscn" id="16_cart"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_agdxr"]
 size = Vector3(20, 1, 20)
@@ -163,12 +165,7 @@ tool_type = 1
 tool_name = "Fire Extinguisher"
 tool_color = Color(0.9, 0.2, 0.2, 1)
 
-[node name="WelderRack" parent="ToolRacks" instance=ExtResource("5_rack")]
-transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, -7, 0, 3)
-tool_scene = ExtResource("6_tool")
-tool_type = 2
-tool_name = "Plasma Welder"
-tool_color = Color(0.2, 0.8, 0.95, 1)
+
 
 [node name="BrushRack" parent="ToolRacks" instance=ExtResource("5_rack")]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 7, 0, 0)
@@ -180,8 +177,13 @@ tool_color = Color(0.7, 0.35, 0.9, 1)
 [node name="GarageShopTerminal" parent="." instance=ExtResource("12_shop")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 5.5, 0, -8.5)
 
+[node name="WeldingCart" parent="." instance=ExtResource("16_cart")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6.5, 0, 3.5)
+
 [node name="WashStation" parent="." instance=ExtResource("10_wash")]
 transform = Transform3D(-4.37114e-08, 0, -1, 0, 1, 0, 1, 0, -4.37114e-08, 7.6, 0, -5.2)
+
+[node name="HoseDispensers" parent="." instance=ExtResource("15_dispensers")]
 
 [node name="Props" type="Node3D" parent="." unique_id=729632365]
 
@@ -208,15 +210,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 0.4, 5.0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0, 0.4, -1.5)
 prop_name = "Fuel Refueling Hose"
 socket_node_path = NodePath("../../PitElevator/PodRacer/FaultZones/RefuelZone")
+dispenser_node_path = NodePath("../../../HoseDispensers/FuelTankDispenser")
 
 [node name="CoolantHose" parent="Props" instance=ExtResource("13_hose")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0, 0.4, 1.5)
 prop_name = "Coolant Line Hose"
 hose_type = 1
 socket_node_path = NodePath("../../PitElevator/PodRacer/FaultZones/CouplingBoltsZone")
+dispenser_node_path = NodePath("../../../HoseDispensers/CoolantTankDispenser")
 
 [node name="PowerHose" parent="Props" instance=ExtResource("13_hose")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0, 0.4, 3.5)
 prop_name = "Pneumatic Air Hose"
 hose_type = 2
 socket_node_path = NodePath("../../PitElevator/PodRacer/FaultZones/AirLineZone")
+dispenser_node_path = NodePath("../../../HoseDispensers/AirCompressorDispenser")

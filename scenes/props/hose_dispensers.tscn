@@ -1,0 +1,43 @@
+[gd_scene format=3]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_dispenser"]
+size = Vector3(1.2, 1.8, 1.2)
+
+[sub_resource type="ArrayMesh" uid="uid://bd3p0tkdmvp6n" path="res://assets/LowPolyTractorGaragePack_v1.0/OBJ/air_compressor.obj" id="2_compressor"]
+[sub_resource type="ArrayMesh" uid="uid://dcx2iyb8u42j7" path="res://assets/LowPolyTractorGaragePack_v1.0/OBJ/fuel_tank_stand.obj" id="2_fueltank"]
+[sub_resource type="ArrayMesh" uid="uid://d3p5otkdmvp6n" path="res://assets/LowPolySciFiPropsPack_v1.0/OBJ/fuel_tank.obj" id="2_coolanttank"]
+
+[node name="HoseDispensers" type="Node3D"]
+
+[node name="AirCompressorDispenser" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.2, 0, 3.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AirCompressorDispenser"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("BoxShape3D_dispenser")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="AirCompressorDispenser"]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+mesh = ExtResource("2_compressor")
+
+[node name="FuelTankDispenser" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.2, 0, -1.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FuelTankDispenser"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("BoxShape3D_dispenser")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="FuelTankDispenser"]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+mesh = ExtResource("2_fueltank")
+
+[node name="CoolantTankDispenser" type="StaticBody3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.2, 0, 1.5)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="CoolantTankDispenser"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+shape = SubResource("BoxShape3D_dispenser")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="CoolantTankDispenser"]
+transform = Transform3D(1.5, 0, 0, 0, 1.5, 0, 0, 0, 1.5, 0, 0, 0)
+mesh = ExtResource("2_coolanttank")
