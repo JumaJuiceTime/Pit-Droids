@@ -12,6 +12,8 @@ signal coolant_leaked
 @onready var coupling_bolts_zone: PodFaultZone = $FaultZones/CouplingBoltsZone
 @onready var radiator_zone: PodFaultZone = $FaultZones/RadiatorZone
 @onready var starter_zone: PodFaultZone = get_node_or_null("FaultZones/StarterZone")
+@onready var refuel_zone: PodFaultZone = get_node_or_null("FaultZones/RefuelZone")
+@onready var air_line_zone: PodFaultZone = get_node_or_null("FaultZones/AirLineZone")
 
 var _zones: Array[PodFaultZone] = []
 var _total_faults_this_stop: int = 0
@@ -20,8 +22,9 @@ var _total_faults_this_stop: int = 0
 func _ready() -> void:
 	set_multiplayer_authority(1)
 	_zones = [left_turbine_zone, right_turbine_zone, coupling_bolts_zone, radiator_zone]
-	if starter_zone != null:
-		_zones.append(starter_zone)
+	for extra_zone in [starter_zone, refuel_zone, air_line_zone]:
+		if extra_zone != null:
+			_zones.append(extra_zone)
 
 	for zone in _zones:
 		if zone != null:
@@ -51,6 +54,14 @@ func randomize_faults() -> void:
 	if starter_zone != null:
 		starter_zone.set_fault_state(
 			PodFaultZone.FaultType.IGNITION_FAILURE if randf() > 0.4 else PodFaultZone.FaultType.NORMAL
+		)
+	if refuel_zone != null:
+		refuel_zone.set_fault_state(
+			PodFaultZone.FaultType.REFUELING if randf() > 0.45 else PodFaultZone.FaultType.NORMAL
+		)
+	if air_line_zone != null:
+		air_line_zone.set_fault_state(
+			PodFaultZone.FaultType.AIR_LINE if randf() > 0.5 else PodFaultZone.FaultType.NORMAL
 		)
 
 	_total_faults_this_stop = get_active_fault_count()

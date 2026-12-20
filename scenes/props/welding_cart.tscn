@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" path="res://scenes/props/WeldingCart.gd" id="1_cart"]
 [ext_resource type="PackedScene" path="res://scenes/props/tool_prop.tscn" id="2_tool"]
-[ext_resource type="ArrayMesh" uid="uid://bd3p0tkdmvp6n" path="res://assets/LowPolyTractorGaragePack_v1.0/OBJ/welding_cart.obj" id="3_cartmesh"]
+[ext_resource type="ArrayMesh" uid="uid://bktk5c1q8f0nr" path="res://assets/LowPolyTractorGaragePack_v1.0/OBJ/welding_cart.obj" id="3_cartmesh"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_cart"]
 size = Vector3(1.2, 1.4, 1.4)
@@ -33,7 +33,7 @@ mesh = ExtResource("3_cartmesh")
 [node name="WelderGun" parent="." instance=ExtResource("2_tool")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.1, 0.6)
 tool_type = 2
-tool_name = "Plasma Welder"
+prop_name = "Plasma Welder"
 tool_color = Color(0.2, 0.8, 0.95, 1)
 
 [node name="MultiplayerSynchronizer" type="MultiplayerSynchronizer" parent="."]

@@ -210,18 +210,18 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5.2, 0.4, 5.0)
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0, 0.4, -1.5)
 prop_name = "Fuel Refueling Hose"
 socket_node_path = NodePath("../../PitElevator/PodRacer/FaultZones/RefuelZone")
-dispenser_node_path = NodePath("../../../HoseDispensers/FuelTankDispenser")
+dispenser_node_path = NodePath("../../HoseDispensers/FuelTankDispenser")
 
 [node name="CoolantHose" parent="Props" instance=ExtResource("13_hose")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0, 0.4, 1.5)
 prop_name = "Coolant Line Hose"
 hose_type = 1
 socket_node_path = NodePath("../../PitElevator/PodRacer/FaultZones/CouplingBoltsZone")
-dispenser_node_path = NodePath("../../../HoseDispensers/CoolantTankDispenser")
+dispenser_node_path = NodePath("../../HoseDispensers/CoolantTankDispenser")
 
 [node name="PowerHose" parent="Props" instance=ExtResource("13_hose")]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.0, 0.4, 3.5)
 prop_name = "Pneumatic Air Hose"
 hose_type = 2
 socket_node_path = NodePath("../../PitElevator/PodRacer/FaultZones/AirLineZone")
-dispenser_node_path = NodePath("../../../HoseDispensers/AirCompressorDispenser")
+dispenser_node_path = NodePath("../../HoseDispensers/AirCompressorDispenser")

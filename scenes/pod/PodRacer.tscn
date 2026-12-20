@@ -155,3 +155,45 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 billboard = 1
 text = "Turbine Starter"
 font_size = 38
+
+[node name="RefuelZone" type="Area3D" parent="FaultZones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 0.7, 1.6)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("2_fault")
+subsystem_name = "refuel"
+display_label = "Fuel Port"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FaultZones/RefuelZone"]
+shape = SubResource("BoxShape3D_zone")
+
+[node name="BeaconMesh" type="MeshInstance3D" parent="FaultZones/RefuelZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("SphereMesh_beacon")
+
+[node name="StatusLabel" type="Label3D" parent="FaultZones/RefuelZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+billboard = 1
+text = "Fuel Port"
+font_size = 38
+
+[node name="AirLineZone" type="Area3D" parent="FaultZones"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1.8, 0.7, -1.6)
+collision_layer = 4
+collision_mask = 0
+script = ExtResource("2_fault")
+subsystem_name = "air_line"
+display_label = "Pneumatic Line"
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="FaultZones/AirLineZone"]
+shape = SubResource("BoxShape3D_zone")
+
+[node name="BeaconMesh" type="MeshInstance3D" parent="FaultZones/AirLineZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.9, 0)
+mesh = SubResource("SphereMesh_beacon")
+
+[node name="StatusLabel" type="Label3D" parent="FaultZones/AirLineZone"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+billboard = 1
+text = "Pneumatic Line"
+font_size = 38

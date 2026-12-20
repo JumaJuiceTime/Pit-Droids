@@ -46,9 +46,8 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 3.5, 0)
 shape = SubResource("BoxShape3D_catwalk_deck")
 
 [node name="DeckMesh" type="MeshInstance3D" parent="LeftCatwalk"]
-mesh = SubResource("BoxShape3D_catwalk_deck")
 mesh = SubResource("BoxMesh_catwalk_deck")
-material_override = StandardMaterial3D_metal
+material_override = SubResource("StandardMaterial3D_metal")
 
 [node name="Pillar1" type="StaticBody3D" parent="LeftCatwalk"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, -1.75, -6.0)
@@ -58,7 +57,7 @@ shape = SubResource("BoxShape3D_pillar")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="LeftCatwalk/Pillar1"]
 mesh = SubResource("BoxMesh_pillar")
-material_override = StandardMaterial3D_metal
+material_override = SubResource("StandardMaterial3D_metal")
 
 [node name="Pillar2" type="StaticBody3D" parent="LeftCatwalk"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -2.4, -1.75, 6.0)
@@ -68,7 +67,7 @@ shape = SubResource("BoxShape3D_pillar")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="LeftCatwalk/Pillar2"]
 mesh = SubResource("BoxMesh_pillar")
-material_override = StandardMaterial3D_metal
+material_override = SubResource("StandardMaterial3D_metal")
 
 [node name="RightCatwalk" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 7.5, 3.5, 0)
@@ -78,7 +77,7 @@ shape = SubResource("BoxShape3D_catwalk_deck")
 
 [node name="DeckMesh" type="MeshInstance3D" parent="RightCatwalk"]
 mesh = SubResource("BoxMesh_catwalk_deck")
-material_override = StandardMaterial3D_metal
+material_override = SubResource("StandardMaterial3D_metal")
 
 [node name="Pillar1" type="StaticBody3D" parent="RightCatwalk"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, -1.75, -6.0)
@@ -88,7 +87,7 @@ shape = SubResource("BoxShape3D_pillar")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="RightCatwalk/Pillar1"]
 mesh = SubResource("BoxMesh_pillar")
-material_override = StandardMaterial3D_metal
+material_override = SubResource("StandardMaterial3D_metal")
 
 [node name="Pillar2" type="StaticBody3D" parent="RightCatwalk"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 2.4, -1.75, 6.0)
@@ -98,12 +97,12 @@ shape = SubResource("BoxShape3D_pillar")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="RightCatwalk/Pillar2"]
 mesh = SubResource("BoxMesh_pillar")
-material_override = StandardMaterial3D_metal
+material_override = SubResource("StandardMaterial3D_metal")
 
 [node name="SponsorBannerNorth" type="MeshInstance3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 4.8, -9.8)
 mesh = SubResource("BoxMesh_banner")
-material_override = StandardMaterial3D_neon
+material_override = SubResource("StandardMaterial3D_neon")
 
 [node name="BannerLabel" type="Label3D" parent="SponsorBannerNorth"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.1)
@@ -118,7 +117,7 @@ shape = SubResource("BoxShape3D_locker")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ToolLocker1"]
 mesh = SubResource("BoxMesh_locker")
-material_override = StandardMaterial3D_locker
+material_override = SubResource("StandardMaterial3D_locker")
 
 [node name="ToolLocker2" type="StaticBody3D" parent="."]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.2, 1.4, 5.5)
@@ -128,4 +127,4 @@ shape = SubResource("BoxShape3D_locker")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="ToolLocker2"]
 mesh = SubResource("BoxMesh_locker")
-material_override = StandardMaterial3D_locker
+material_override = SubResource("StandardMaterial3D_locker")

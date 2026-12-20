@@ -46,6 +46,8 @@ func _physics_process(delta: float) -> void:
 	if is_connected_to_pod:
 		if is_instance_valid(_socket_target_node):
 			global_transform = _socket_target_node.global_transform
+			if _socket_target_node is PodFaultZone:
+				(_socket_target_node as PodFaultZone).apply_hose_work(self, delta)
 		_update_hose_mesh()
 		return
 
@@ -107,51 +109,81 @@ func _update_hose_mesh() -> void:
 			start_pos = Vector3(-6.5, 0.5, 0.0) # Default rack anchor
 
 	var end_pos := Vector3.ZERO # Local nozzle pos
-
-	var st := ImmediateMesh.new()
-	st.surface_begin(Mesh.PRIMITIVE_TRIANGLE_STRIP)
-
 	var segments := 16
 	var radius := 0.055
-	var sides := 6
+	var sides := 8
+	var rings: Array = []
 
 	for i in range(segments + 1):
 		var t := float(i) / float(segments)
-		# Quadratic bezier with sagging midpoint
 		var p := start_pos.lerp(end_pos, t)
-		p.y -= sin(t * PI) * 1.25 # Gravity sag
+		p.y -= sin(t * PI) * 1.1 # Gravity sag
 
+		var prev_t := maxf(0.0, float(i - 1) / float(segments))
+		var p_prev := start_pos.lerp(end_pos, prev_t)
+		p_prev.y -= sin(prev_t * PI) * 1.1
 		var next_t := minf(1.0, float(i + 1) / float(segments))
 		var p_next := start_pos.lerp(end_pos, next_t)
-		p_next.y -= sin(next_t * PI) * 1.25
-		var tangent := (p_next - p).normalized()
+		p_next.y -= sin(next_t * PI) * 1.1
+		var tangent := (p_next - p_prev).normalized()
 		if tangent.is_zero_approx():
 			tangent = Vector3.UP
 
-		var up := Vector3.UP
-		var right := tangent.cross(up).normalized()
-		if right.is_zero_approx():
-			right = Vector3.RIGHT
-		up = right.cross(tangent).normalized()
+		var up_ref := Vector3.UP if absf(tangent.dot(Vector3.UP)) < 0.95 else Vector3.RIGHT
+		var right := tangent.cross(up_ref).normalized()
+		var up := right.cross(tangent).normalized()
 
-		for s in range(sides + 1):
+		var ring: Array[Vector3] = []
+		var norms: Array[Vector3] = []
+		for s in range(sides):
 			var angle := float(s) / float(sides) * TAU
-			var offset := (right * cos(angle) + up * sin(angle)) * radius
-			var vert := p + offset
-			var uv := Vector2(float(s) / float(sides), t * 4.0)
-			st.surface_set_uv(uv)
-			st.surface_add_vertex(vert)
+			var n := (right * cos(angle) + up * sin(angle)).normalized()
+			ring.append(p + n * radius)
+			norms.append(n)
+		rings.append({"pts": ring, "norms": norms, "t": t})
 
-			var vert_next := p + offset * 0.5 # Simplified strip
-			st.surface_set_uv(uv)
-			st.surface_add_vertex(vert_next)
+	var st := ImmediateMesh.new()
+	st.surface_begin(Mesh.PRIMITIVE_TRIANGLES)
+	for i in range(segments):
+		var r0: Dictionary = rings[i]
+		var r1: Dictionary = rings[i + 1]
+		var pts0: Array[Vector3] = r0["pts"]
+		var pts1: Array[Vector3] = r1["pts"]
+		var n0: Array[Vector3] = r0["norms"]
+		var n1: Array[Vector3] = r1["norms"]
+		var t0: float = r0["t"] * 4.0
+		var t1: float = r1["t"] * 4.0
+		for s in range(sides):
+			var sn := (s + 1) % sides
+			var u0 := float(s) / float(sides)
+			var u1 := float(s + 1) / float(sides)
 
+			st.surface_set_normal(n0[s])
+			st.surface_set_uv(Vector2(u0, t0))
+			st.surface_add_vertex(pts0[s])
+			st.surface_set_normal(n1[s])
+			st.surface_set_uv(Vector2(u0, t1))
+			st.surface_add_vertex(pts1[s])
+			st.surface_set_normal(n1[sn])
+			st.surface_set_uv(Vector2(u1, t1))
+			st.surface_add_vertex(pts1[sn])
+
+			st.surface_set_normal(n0[s])
+			st.surface_set_uv(Vector2(u0, t0))
+			st.surface_add_vertex(pts0[s])
+			st.surface_set_normal(n1[sn])
+			st.surface_set_uv(Vector2(u1, t1))
+			st.surface_add_vertex(pts1[sn])
+			st.surface_set_normal(n0[sn])
+			st.surface_set_uv(Vector2(u1, t0))
+			st.surface_add_vertex(pts0[sn])
 	st.surface_end()
 	_mesh_inst.mesh = st
 
 	var mat := _mesh_inst.material_override as StandardMaterial3D
 	if mat == null:
 		mat = StandardMaterial3D.new()
+		mat.cull_mode = BaseMaterial3D.CULL_DISABLED
 		_mesh_inst.material_override = mat
 	match hose_type:
 		HoseType.FUEL:
