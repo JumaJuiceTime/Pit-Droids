@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://h2g502384yss"
+path="res://.godot/imported/cryo_pod.obj-dbbb188b7986e7cb229f24d91686620f.mesh"
+
+[deps]
+
+files=["res://.godot/imported/cryo_pod.obj-dbbb188b7986e7cb229f24d91686620f.mesh"]
+
+source_file="res://assets/LowPolySciFiPropsPack_v1.0/OBJ/cryo_pod.obj"
+dest_files=["res://.godot/imported/cryo_pod.obj-dbbb188b7986e7cb229f24d91686620f.mesh", "res://.godot/imported/cryo_pod.obj-dbbb188b7986e7cb229f24d91686620f.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

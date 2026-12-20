@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://djy685txqxopg"
+path="res://.godot/imported/plasma_rifle.obj-13d3dc8d13f7760a1a69e810cb1cbf6c.mesh"
+
+[deps]
+
+files=["res://.godot/imported/plasma_rifle.obj-13d3dc8d13f7760a1a69e810cb1cbf6c.mesh"]
+
+source_file="res://assets/LowPolySciFiPropsPack_v1.0/OBJ/plasma_rifle.obj"
+dest_files=["res://.godot/imported/plasma_rifle.obj-13d3dc8d13f7760a1a69e810cb1cbf6c.mesh", "res://.godot/imported/plasma_rifle.obj-13d3dc8d13f7760a1a69e810cb1cbf6c.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

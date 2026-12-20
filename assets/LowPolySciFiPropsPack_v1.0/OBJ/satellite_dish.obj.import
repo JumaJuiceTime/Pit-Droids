@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://73ecktjfls7b"
+path="res://.godot/imported/satellite_dish.obj-e8bd1453a97af3824580033eae6fc664.mesh"
+
+[deps]
+
+files=["res://.godot/imported/satellite_dish.obj-e8bd1453a97af3824580033eae6fc664.mesh"]
+
+source_file="res://assets/LowPolySciFiPropsPack_v1.0/OBJ/satellite_dish.obj"
+dest_files=["res://.godot/imported/satellite_dish.obj-e8bd1453a97af3824580033eae6fc664.mesh", "res://.godot/imported/satellite_dish.obj-e8bd1453a97af3824580033eae6fc664.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

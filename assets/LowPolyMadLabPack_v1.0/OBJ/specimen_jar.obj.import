@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cwq8kotnxo4np"
+path="res://.godot/imported/specimen_jar.obj-3a5001c0e11dac8ba1c6bd3325126cac.mesh"
+
+[deps]
+
+files=["res://.godot/imported/specimen_jar.obj-3a5001c0e11dac8ba1c6bd3325126cac.mesh"]
+
+source_file="res://assets/LowPolyMadLabPack_v1.0/OBJ/specimen_jar.obj"
+dest_files=["res://.godot/imported/specimen_jar.obj-3a5001c0e11dac8ba1c6bd3325126cac.mesh", "res://.godot/imported/specimen_jar.obj-3a5001c0e11dac8ba1c6bd3325126cac.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://x0oxnvxtlysd"]
 
 [ext_resource type="Script" uid="uid://b0iqfu4hf3fh0" path="res://scenes/pod/PodRacer.gd" id="1_pod"]
+[ext_resource type="ArrayMesh" uid="uid://de14gaybeefgf" path="res://assets/LowPolyTractorGaragePack_v1.0/OBJ/engine_block.obj" id="2_d4d2d"]
 [ext_resource type="Script" uid="uid://uwytu0f7i20v" path="res://scenes/pod/PodFaultZone.gd" id="2_fault"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_podbody"]
@@ -18,11 +19,6 @@ size = Vector3(3.2, 1, 4.6)
 albedo_color = Color(0.2, 0.22, 0.25, 1)
 metallic = 0.9
 roughness = 0.2
-
-[sub_resource type="CylinderMesh" id="CylinderMesh_turbine"]
-top_radius = 0.75
-bottom_radius = 0.75
-height = 3.8
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_zone"]
 size = Vector3(1.5, 1.5, 2.2)
@@ -44,14 +40,14 @@ material_override = SubResource("StandardMaterial3D_pod")
 mesh = SubResource("BoxMesh_hull")
 
 [node name="LeftTurbine" type="MeshInstance3D" parent="." unique_id=1412188708]
-transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 2.2, 0.9, -1.5)
+transform = Transform3D(-1.5, 0, -1.3113416e-07, 0, 1.5, 0, 1.3113416e-07, 0, -1.5, 2.2, 0.9, -1.5)
 material_override = SubResource("StandardMaterial3D_engine")
-mesh = SubResource("CylinderMesh_turbine")
+mesh = ExtResource("2_d4d2d")
 
 [node name="RightTurbine" type="MeshInstance3D" parent="." unique_id=1409587080]
-transform = Transform3D(-4.37114e-08, -1, 0, 1, -4.37114e-08, 0, 0, 0, 1, 2.2, 0.9, 1.5)
+transform = Transform3D(-1.5, 0, -1.3113416e-07, 0, 1.5, 0, 1.3113416e-07, 0, -1.5, 2.2, 0.9, 1.5)
 material_override = SubResource("StandardMaterial3D_engine")
-mesh = SubResource("CylinderMesh_turbine")
+mesh = ExtResource("2_d4d2d")
 
 [node name="FaultZones" type="Node3D" parent="." unique_id=1862595903]
 
@@ -140,7 +136,7 @@ text = "Radiator Fins"
 font_size = 38
 
 [node name="StarterZone" type="Area3D" parent="FaultZones" unique_id=1977736276]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 4, 0.12, 1.5)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0.12, 1.5)
 collision_layer = 4
 collision_mask = 0
 script = ExtResource("2_fault")

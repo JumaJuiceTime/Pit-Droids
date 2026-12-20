@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://cj7w6s6bk0kqk"
+path="res://.godot/imported/mini_drone.obj-ef41f1d2a924a991324deee6964a34ca.mesh"
+
+[deps]
+
+files=["res://.godot/imported/mini_drone.obj-ef41f1d2a924a991324deee6964a34ca.mesh"]
+
+source_file="res://assets/LowPolySciFiLabPack_v1.0/OBJ/mini_drone.obj"
+dest_files=["res://.godot/imported/mini_drone.obj-ef41f1d2a924a991324deee6964a34ca.mesh", "res://.godot/imported/mini_drone.obj-ef41f1d2a924a991324deee6964a34ca.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

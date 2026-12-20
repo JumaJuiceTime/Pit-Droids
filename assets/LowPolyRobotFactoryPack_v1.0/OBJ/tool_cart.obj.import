@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://dk8or0e2j0jn0"
+path="res://.godot/imported/tool_cart.obj-cb35365de7cec0ae62fed9f2be33d1ee.mesh"
+
+[deps]
+
+files=["res://.godot/imported/tool_cart.obj-cb35365de7cec0ae62fed9f2be33d1ee.mesh"]
+
+source_file="res://assets/LowPolyRobotFactoryPack_v1.0/OBJ/tool_cart.obj"
+dest_files=["res://.godot/imported/tool_cart.obj-cb35365de7cec0ae62fed9f2be33d1ee.mesh", "res://.godot/imported/tool_cart.obj-cb35365de7cec0ae62fed9f2be33d1ee.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://b1co463t6qcu5"
+path="res://.godot/imported/press_machine.obj-7b29977b9ae24f0cd1dc839c1eb49f0e.mesh"
+
+[deps]
+
+files=["res://.godot/imported/press_machine.obj-7b29977b9ae24f0cd1dc839c1eb49f0e.mesh"]
+
+source_file="res://assets/LowPolyRobotFactoryPack_v1.0/OBJ/press_machine.obj"
+dest_files=["res://.godot/imported/press_machine.obj-7b29977b9ae24f0cd1dc839c1eb49f0e.mesh", "res://.godot/imported/press_machine.obj-7b29977b9ae24f0cd1dc839c1eb49f0e.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false

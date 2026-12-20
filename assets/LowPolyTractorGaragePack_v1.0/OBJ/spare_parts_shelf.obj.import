@@ -1,0 +1,25 @@
+[remap]
+
+importer="wavefront_obj"
+importer_version=1
+type="Mesh"
+uid="uid://83rsw2afkdsk"
+path="res://.godot/imported/spare_parts_shelf.obj-addcf082a7bd5d73a72b1eafa8e2ae17.mesh"
+
+[deps]
+
+files=["res://.godot/imported/spare_parts_shelf.obj-addcf082a7bd5d73a72b1eafa8e2ae17.mesh"]
+
+source_file="res://assets/LowPolyTractorGaragePack_v1.0/OBJ/spare_parts_shelf.obj"
+dest_files=["res://.godot/imported/spare_parts_shelf.obj-addcf082a7bd5d73a72b1eafa8e2ae17.mesh", "res://.godot/imported/spare_parts_shelf.obj-addcf082a7bd5d73a72b1eafa8e2ae17.mesh"]
+
+[params]
+
+generate_tangents=true
+generate_lods=true
+generate_shadow_mesh=true
+generate_lightmap_uv2=false
+generate_lightmap_uv2_texel_size=0.2
+scale_mesh=Vector3(1, 1, 1)
+offset_mesh=Vector3(0, 0, 0)
+force_disable_mesh_compression=false
